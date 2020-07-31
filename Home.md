@@ -25,18 +25,12 @@ This page will explain how the code works for this project.
 [`return`](https://www.w3schools.com/jsref/jsref_return.asp)
 [`split() method`](https://www.w3schools.com/jsref/jsref_split.asp)
 [`sort() method`](https://www.w3schools.com/jsref/jsref_sort.asp)
-[`reverse() method`](https://www.w3schools.com/jsref/jsref_reverse.asp)
-[`map() method`](https://www.w3schools.com/jsref/jsref_map.asp)
 [`session property`](https://www.w3schools.com/jsref/prop_win_sessionstorage.asp)
 [`setItem()`](https://www.w3schools.com/jsref/met_storage_setitem.asp)
 [`substring() method`](https://www.w3schools.com/jsref/jsref_substring.asp)
 [`toUpperCase`](https://www.w3schools.com/jsref/jsref_touppercase.asp)
-[`logical NOT (!)`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_NOT)
-[`splice() method`](https://www.w3schools.com/jsref/jsref_splice.asp)
 [`join() method`](https://www.w3schools.com/jsref/jsref_join.asp)
-[`filter() method`](https://www.w3schools.com/jsref/jsref_filter.asp)
 [`toLowerCase() method`](https://www.w3schools.com/jsref/jsref_tolowercase.asp)
-[`indexOf() method`](https://www.w3schools.com/jsref/jsref_indexof.asp)
 
 
 
@@ -54,6 +48,15 @@ The clearStorage function accepts one parameter, a key parameter that will be us
 
 ### The library_tasklist file contains the JS for working the task list.
 
-The sortTaskList function accepts a one parameter, an array of tasks. This function starts off by using the `isArray() method` of the array object to make sure that the tasks parameter is an array. If it is an array then the `sort() method` of the array to sort the tasks. Last, this function returns the boolean value of the isArray method call.
+The sortTaskList function accepts one parameter, an array of tasks. This function starts off by using the `isArray() method` of the array object to make sure that the tasks parameter is an array. If it is an array then the `sort() method` of the array is used to sort the tasks. Last, this function returns the boolean value of the isArray method call.
+
+The displaySortedTaskList function accepts three parameters, an array, a div, and an event handler. This function will be used to sort the tasks and display them in the tasks div. This function starts by declaring a variable called html and setting the value to an empty string. Then the tasks array is passed to the sortTaskList function which will sort the tasks and return a value of true or false that will be stored in the isArray variable. Next, if isArray is true then the function loops through the tasks argument and constructs an HTML string that puts each task in the array in a <p> element with an <a> element inside it. To make sure each task is displayed correctly the id is given the value of the index of the task item in the array. After the html string is completed this function uses the innerHTML property of the element in the div parameter to display the tasks in the browser. After the tasks are created this function adds event handlers to each of the tasks by using the div's `getElementsByTagName() method` to get all the <a> tags in the div. Then it loops through each link assigning the function in the handler parameter of this function as the link's click event handler.
+
+The deleteTask function accepts an array and an index parameter. This function starts by passing the tasks array to the sortTaskList function to sort the tasks and return a true and false value. If the isArray is true then the `splice() method` of the array is used to remove the task item from the array.
+
+The capitalizeTask function accepts a string parameter. The function begins by using the `substring() method` of the string parameter to remove the first letter and store that in a variable called first. Then the `toUpperCase() method` is applied to the first variable to capitalize the letter followed by the remaining characters to create a new string that will be returned.
+
+### The task_list file is the main JavaScript file for the application.
+
 
 At the bottom of the file, the window.onload function attaches the event handlers to the events.
